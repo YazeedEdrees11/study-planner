@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Planner</p>
+        <h1>Study Planner</h1>
+        <p class="subtitle">Plan sessions, track progress, and stay on top of deadlines.</p>
+      </div>
+      <div class="help-text">
+        <p>Data lives in your browser (localStorage). No account needed.</p>
+      </div>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="controls">
+      <div class="control-group">
+        <label>Search</label>
+        <input id="searchInput" type="search" placeholder="Search title, subject, notes">
+      </div>
+      <div class="control-group">
+        <label>Filter</label>
+        <select id="filterSelect">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="done">Done</option>
+          <option value="today">Due today</option>
+          <option value="week">Due this week</option>
+          <option value="upcoming">Upcoming (next 30d)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Sort</label>
+        <select id="sortSelect">
+          <option value="due">Due date</option>
+          <option value="created">Newest first</option>
+          <option value="title">Title A→Z</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <button id="clearFilters" class="ghost">Reset filters</button>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow" id="formMode">Add task</p>
+            <h2 id="formTitle">New study task</h2>
+          </div>
+          <button id="cancelEdit" class="ghost small" hidden>Cancel edit</button>
+        </div>
+        <form id="taskForm">
+          <label>Title* <input required id="title" name="title" placeholder="Read chapter 3"></label>
+          <label>Subject <input id="subject" name="subject" placeholder="Math, CS, ..."></label>
+          <label>Due date <input id="dueDate" name="dueDate" type="date"></label>
+          <div class="estimator">
+            <div class="estimator-head">
+              <div>
+                <p class="eyebrow">Estimate from file</p>
+                <p class="muted text-small">Upload a text file and we’ll suggest a study time.</p>
+              </div>
+              <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.log,.html,.xml">
+            </div>
+            <div id="estimateResult" class="muted">No file selected.</div>
+            <button type="button" id="applyEstimate" class="ghost small" disabled>Use estimate</button>
+          </div>
+          <label>Estimated minutes <input id="estimate" name="estimate" type="number" min="0" placeholder="e.g. 90"></label>
+          <label>Notes <textarea id="notes" name="notes" rows="3" placeholder="Outline, references, goals..."></textarea></label>
+          <div class="actions">
+            <button type="submit" id="submitBtn">Add task</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Tasks</p>
+            <h2>My plan</h2>
+          </div>
+          <span id="resultCount" class="muted"></span>
+        </div>
+        <div id="emptyState" class="empty" hidden>
+          <p>No tasks yet.</p>
+          <p class="muted">Add a task on the left to get started.</p>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="web/app.js"></script>
+</body>
+</html>
+
